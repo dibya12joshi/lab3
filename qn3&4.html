@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SEC081BCT038</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: rgb(49, 43, 100);
+            color: rgb(161, 39, 125);
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid rgb(92, 5, 5);
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: rgb(52, 165, 203);
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form id="myForm">
+
+        Full Name:
+        <br>
+        <input type="text" id="name">
+        <br><br>
+
+        Email:
+        <br>
+        <input type="text" id="email">
+        <p class="error" id="emailError"></p>
+
+        Password:
+        <br>
+        <input type="password" id="password">
+        <br><br>
+
+        Confirm Password:
+        <br>
+        <input type="password" id="confirmPassword">
+        <br><br>
+
+        Age:
+        <br>
+        <input type="number" id="age">
+        <br><br>
+
+        <input type="checkbox" id="terms">
+        I agree to terms and conditions.
+
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <hr>
+
+    <h2>Registered Users</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>S.N.</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+            </tr>
+        </thead>
+
+        <tbody id="userTable">
+        </tbody>
+    </table>
+
+    <br>
+
+    <button onclick="clearUsers()">Clear All Users</button>
+
+    <script>
+
+     
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        // Registration form
+        document.getElementById("myForm").onsubmit = function(event) {
+
+            event.preventDefault();
+
+            // Get input values
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+            let age = document.getElementById("age").value;
+            let terms = document.getElementById("terms").checked;
+
+            let valid = true;
+
+            // Clear previous messages
+            document.getElementById("message").innerHTML = "";
+            document.getElementById("emailError").innerHTML = "";
+
+         
+            if (name.length < 3) {
+                alert("Name must be at least 3 characters.");
+                valid = false;
+            }
+
+          
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email == "") {
+                document.getElementById("emailError").innerHTML =
+                    "Email is required.";
+                valid = false;
+            }
+            else if (!emailPattern.test(email)) {
+                document.getElementById("emailError").innerHTML =
+                    "Enter a valid email.";
+                valid = false;
+            }
+
+            // Password validation
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters.");
+                valid = false;
+            }
+
+            // Confirm password validation
+            if (password != confirmPassword) {
+                alert("Passwords do not match.");
+                valid = false;
+            }
+
+            
+            if (age == "" || Number(age) < 18) {
+                alert("Age must be 18 or above.");
+                valid = false;
+            }
+
+   
+            if (terms == false) {
+                alert("Please agree to the terms and conditions.");
+                valid = false;
+            }
+
+         
+            let alreadyRegistered = users.some(function(user) {
+                return user.email.toLowerCase() == email.toLowerCase();
+            });
+
+            if (alreadyRegistered) {
+                document.getElementById("message").innerHTML =
+                    "Error: User already registered!";
+                return;
+            }
+
+            if (valid == true) {
+
+                // Create user object
+                let newUser = {
+                    name: name,
+                    email: email,
+                    age: age
+                };
+
+                users.push(newUser);
+
+                // Save data in localStorage
+                localStorage.setItem("users", JSON.stringify(users));
+
+                alert("Registration successful!");
+
+                
+                document.getElementById("myForm").reset();
+
+                displayUsers();
+            }
+
+        };
+
+        function displayUsers() {
+
+            let table = document.getElementById("userTable");
+
+            table.innerHTML = "";
+
+            for (let i = 0; i < users.length; i++) {
+
+                let row = table.insertRow();
+
+                row.insertCell(0).innerHTML = i + 1;
+                row.insertCell(1).innerHTML = users[i].name;
+                row.insertCell(2).innerHTML = users[i].email;
+                row.insertCell(3).innerHTML = users[i].age;
+
+            }
+
+        }
+
+        function clearUsers() {
+
+            if (confirm("Are you sure you want to clear all users?")) {
+
+                localStorage.removeItem("users");
+
+                users = [];
+
+                displayUsers();
+
+                alert("All users have been cleared.");
+
+            }
+
+        }
+
+
+        displayUsers();
+
+    </script>
+
+</body>
+</html>

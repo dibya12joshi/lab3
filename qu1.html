@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SEC081BCT038</title>
+</head>
+<body>
+
+    <h2>Simple Calculator</h2>
+
+    <label>Num 1:</label>
+    <input type="number" id="num1">
+
+    <br><br>
+
+    <label>Num 2:</label>
+    <input type="number" id="num2">
+
+    <br><br>
+
+    <button onclick="add()">Add</button>
+    <button onclick="subtract()">Subtract</button>
+    <button onclick="multiply()">Multiply</button>
+    <button onclick="divide()">Divide</button>
+
+    <br><br>
+
+    <div id="result">Calculation Result .</div>
+
+    <script>
+
+        function calculate(operation) {
+
+            let a = document.getElementById("num1").value;
+            let b = document.getElementById("num2").value;
+
+            if (a === "" || b === "") {
+                document.getElementById("result").innerHTML = "Please enter both numbers.";
+                return;
+            }
+
+            a = Number(a);
+            b = Number(b);
+
+            let answer;
+
+            if (operation == "add") {
+                answer = a + b;
+            }
+            else if (operation == "subtract") {
+                answer = a - b;
+            }
+            else if (operation == "multiply") {
+                answer = a * b;
+            }
+            else if (operation == "divide") {
+
+                if (b == 0) {
+                    document.getElementById("result").innerHTML = "Cannot divide by zero.";
+                    return;
+                }
+
+                answer = a / b;
+            }
+
+            document.getElementById("result").innerHTML = "Result: " + answer;
+        }
+
+        function add() {
+            calculate("add");
+        }
+
+        function subtract() {
+            calculate("subtract");
+        }
+
+        function multiply() {
+            calculate("multiply");
+        }
+
+        function divide() {
+            calculate("divide");
+        }
+
+    </script>
+
+</body>
+</html>
+

@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SEC081BCT038</title>
+</head>
+<body>
+
+    <h2>DOM Text and Style Changer</h2>
+
+    <p id="myText">LAB3</p>
+
+    <br>
+
+    <label>Enter New Text:</label>
+    <input type="text" id="newText">
+
+    <br><br>
+
+    <button onclick="changeText()">Change Text</button>
+
+    <button onclick="changeColor()">Change Color</button>
+
+    <script>
+
+      
+        function changeText() {
+
+            let text = document.getElementById("newText").value;
+
+            if (text == "") {
+                alert("Please enter some text.");
+            }
+            else {
+                document.getElementById("myText").innerHTML = text;
+            }
+
+        }
+
+        
+        let color = "black";
+
+      
+        function changeColor() {
+
+            if (color == "black") {
+
+                document.getElementById("myText").style.color = "red";
+                color = "red";
+
+            }
+            else {
+
+                document.getElementById("myText").style.color = "black";
+                color = "black";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
